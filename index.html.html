@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makhosazane Jiyane — SEO Content Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f2ed;
+    --accent: #c8502a;
+    --muted: #6b6560;
+    --line: #ddd9d3;
+    --card: #ffffff;
+    --tag-bg: #ede9e3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    align-items: center;
+  }
+  .hero-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-bio {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 480px;
+  }
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-end;
+  }
+  .hero-stat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.25rem 1.75rem;
+    text-align: right;
+    min-width: 200px;
+    animation: floatIn 0.6s ease both;
+  }
+  .hero-stat:nth-child(2) { animation-delay: 0.15s; margin-right: 2rem; }
+  .hero-stat:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--ink);
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.04em; }
+
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 2rem;
+    padding: 0.85rem 1.75rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .hero-cta:hover { background: #a8401e; transform: translateY(-1px); }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-num {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--ink);
+  }
+
+  /* BIO */
+  #bio { background: var(--ink); color: var(--paper); }
+  #bio .section-title { color: var(--paper); }
+  #bio .section-num { color: #c8502a; }
+  #bio .section-header { border-color: #2a2926; }
+  .bio-text {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #ccc9c3;
+    max-width: 780px;
+  }
+  .bio-text strong { color: var(--paper); font-weight: 500; }
+
+  /* TIMELINE */
+  #cv { background: var(--paper); }
+  .tl-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .tl-col-title {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .tl-item { display: flex; gap: 1rem; margin-bottom: 1.75rem; position: relative; }
+  .tl-item::before {
+    content: '';
+    position: absolute; left: 7px; top: 18px; bottom: -1.75rem;
+    width: 1px; background: var(--line);
+  }
+  .tl-item:last-child::before { display: none; }
+  .tl-dot {
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--accent);
+    flex-shrink: 0; margin-top: 3px;
+  }
+  .tl-dot.green { border-color: #1D9E75; }
+  .tl-content {}
+  .tl-date { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+  .tl-role { font-weight: 500; font-size: 0.95rem; color: var(--ink); margin: 2px 0; }
+  .tl-org { font-size: 0.85rem; color: var(--muted); }
+
+  .skills-section { margin-top: 3rem; }
+  .skills-group { margin-bottom: 1.5rem; }
+  .skills-group-title {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 0.78rem; padding: 4px 12px;
+    background: var(--tag-bg); border-radius: 99px;
+    color: var(--ink); border: 1px solid var(--line);
+  }
+
+  /* WORK */
+  #work { background: #faf8f5; }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .work-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .work-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+  }
+  .card-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .card-industry {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--tag-bg);
+    color: var(--muted);
+    padding: 3px 10px; border-radius: 99px;
+  }
+  .card-link {
+    font-size: 0.75rem; color: var(--accent);
+    text-decoration: none; font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .card-link:hover { text-decoration: underline; }
+  .card-body { padding: 1.25rem 1.5rem; }
+  .card-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem; color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .card-role { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+  .card-stats {
+    display: flex; gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .card-stat { flex: 1; }
+  .card-stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--ink); display: block;
+  }
+  .card-stat-label { font-size: 0.72rem; color: var(--muted); }
+  .no-stats {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem; color: var(--muted); font-style: italic;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--ink); color: var(--paper); }
+  #contact .section-title { color: var(--paper); }
+  #contact .section-num { color: var(--accent); }
+  #contact .section-header { border-color: #2a2926; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: start;
+  }
+  .contact-intro {
+    font-size: 1.1rem; color: #ccc9c3; line-height: 1.8;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem;
+    background: #1a1916;
+    border: 1px solid #2a2926;
+    border-radius: 10px;
+  }
+  .contact-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: #2a2926;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--accent); font-size: 16px;
+  }
+  .contact-item-label { font-size: 0.75rem; color: #666; text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-item-value {
+    font-size: 0.95rem; color: var(--paper);
+    text-decoration: none;
+  }
+  .contact-item-value:hover { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    background: #0a0908;
+    color: #555;
+    padding: 1.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem;
+  }
+  footer a { color: #555; text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+/* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.25rem; }
+    #hero { padding: 7rem 1.25rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-right { align-items: flex-start; }
+    .hero-stat { min-width: unset; text-align: left; }
+    .hero-stat:nth-child(2) { margin-right: 0; }
+    .tl-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  /* FADE IN ON SCROLL */
+  .fade-up {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-name">Makhosazane Jiyane</a>
+  <ul class="nav-links">
+    <li><a href="#bio">About</a></li>
+    <li><a href="#cv">Experience</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid">
+    <div>
+      <p class="hero-label">Portfolio — SEO & Content Strategy</p>
+      <h1 class="hero-title">Makhosazane<br><em>Jiyane</em></h1>
+      <p class="hero-bio">SEO specialist and digital content strategist with over five years of experience across South African and international markets. Covering everything from keyword research and audience strategy to AI SEO and GEO.</p>
+      <a href="#work" class="hero-cta">View Work &rarr;</a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <span class="stat-num">14M+</span>
+        <span class="stat-label">Total impressions across portfolio</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">475K+</span>
+        <span class="stat-label">Total clicks across portfolio</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">6+</span>
+        <span class="stat-label">Industries served</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">01 — About</span>
+      <h2 class="section-title">Who I am</h2>
+    </div>
+    <p class="bio-text fade-up">
+      Makhosazane Jiyane is a <strong>Johannesburg-based SEO specialist</strong> and digital content strategist with over five years of experience working across South African and international markets. She holds a Diploma in Journalism from The IIE Rosebank College, with a background that spans communications, digital media, and search optimisation across industries including finance, government, construction, law, and retail.
+      <br><br>
+      Most recently, she has worked as an <strong>SEO Content Editor and AI Agent Strategist at Boulder SEO Marketing (US)</strong>, managing content strategies and Google EEAT campaigns for a global client portfolio. Before that, she served as SEO Publication Manager at Mind Interactive, where she optimised content and managed WordPress sites for government and departmental websites.
+      <br><br>
+      Her skill set covers both traditional and emerging SEO practices, including <strong>AI SEO and Generative Engine Optimisation (GEO)</strong> — an emerging discipline focused on optimising content for AI-driven search experiences. She is proficient in tools including Google Analytics (GA4), Google Search Console, SEMrush, Ahrefs, Screaming Frog, DataForSEO, WordPress, RankMath, and Yoast SEO, with hands-on experience in technical SEO, on-page optimisation, and working alongside development teams on site performance.
+    </p>
+  </div>
+</section>
+
+<!-- CV / TIMELINE -->
+<section id="cv">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">02 — Experience</span>
+      <h2 class="section-title">Career & education</h2>
+    </div>
+    <div class="tl-wrap fade-up">
+      <!-- Experience -->
+      <div>
+        <p class="tl-col-title">Experience</p>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <p class="tl-date">Sep 2025 — Present</p>
+            <p class="tl-role">SEO Content Editor & AI Agent Strategist</p>
+            <p class="tl-org">Boulder SEO Marketing · Freelance (US)</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <p class="tl-date">Oct 2023 — Sep 2025</p>
+            <p class="tl-role">SEO Publication Manager</p>
+            <p class="tl-org">Mind Interactive</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <p class="tl-date">Jan 2023 — Jul 2023</p>
+            <p class="tl-role">Conference Producer</p>
+            <p class="tl-org">Skilling SA</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <p class="tl-date">May 2022 — Jul 2022</p>
+            <p class="tl-role">Digital Media Assistant</p>
+            <p class="tl-org">CSRNEWS SA</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <p class="tl-date">Mar 2019 — Jun 2021</p>
+            <p class="tl-role">Communications Assistant</p>
+            <p class="tl-org">Black Cure Productions</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education + Skills -->
+      <div>
+        <p class="tl-col-title">Education</p>
+
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-content">
+            <p class="tl-date">In progress</p>
+            <p class="tl-role">Bachelor of Laws (LLB)</p>
+            <p class="tl-org">University of South Africa (UNISA)</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-content">
+            <p class="tl-date">2020</p>
+            <p class="tl-role">Diploma in Journalism</p>
+            <p class="tl-org">The IIE Rosebank College</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-content">
+            <p class="tl-date">2017</p>
+            <p class="tl-role">Grade 12</p>
+            <p class="tl-org">Kriel High School</p>
+          </div>
+        </div>
+
+        <div class="skills-section">
+          <p class="tl-col-title" style="margin-top:2rem;">Skills & tools</p>
+
+          <div class="skills-group">
+            <p class="skills-group-title">SEO & Analytics</p>
+            <div class="tags">
+              <span class="tag">Google Analytics (GA4)</span>
+              <span class="tag">Google Search Console</span>
+              <span class="tag">SEMrush</span>
+              <span class="tag">Ahrefs</span>
+              <span class="tag">SE Ranking</span>
+              <span class="tag">Ubersuggest</span>
+              <span class="tag">Screaming Frog</span>
+              <span class="tag">DataForSEO</span>
+              <span class="tag">Microsoft Clarity</span>
+              <span class="tag">AI SEO</span>
+              <span class="tag">GEO</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <p class="skills-group-title">CMS & Optimisation</p>
+            <div class="tags">
+              <span class="tag">WordPress</span>
+              <span class="tag">RankMath</span>
+              <span class="tag">Yoast SEO</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <p class="skills-group-title">Technical SEO</p>
+            <div class="tags">
+              <span class="tag">Indexing & sitemaps</span>
+              <span class="tag">Core Web Vitals</span>
+              <span class="tag">URL structuring</span>
+              <span class="tag">Metadata optimisation</span>
+            </div>
+          </div>
+
+          <div class="skills-group">
+            <p class="skills-group-title">Other tools</p>
+            <div class="tags">
+              <span class="tag">Trello</span>
+              <span class="tag">Make.com</span>
+              <span class="tag">HubSpot</span>
+              <span class="tag">Mailchimp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section id="work">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">03 — Work</span>
+      <h2 class="section-title">Selected projects</h2>
+    </div>
+    <p style="color:var(--muted); margin-bottom: 2rem; font-size:0.9rem;">Content produced across these platforms is unbylined due to the nature of SEO content work. Metrics shown are from Google Search Console (3–6 month windows).</p>
+
+    <div class="work-grid">
+
+      <!-- Nasi Ispani -->
+      <div class="work-card fade-up">
+        <div class="card-header">
+          <span class="card-industry">Jobs & Career</span>
+          <a href="#" class="card-link">Mind Interactive</a>
+        </div>
+        <div class="card-body">
+          <p class="card-name">Nasi Ispani</p>
+          <p class="card-role">Full editorial management — keyword research, writing, editing, technical SEO</p>
+          <div class="card-stats">
+            <div class="card-stat">
+              <span class="card-stat-num">5.63M</span>
+              <span class="card-stat-label">Impressions (6 mo)</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">243K</span>
+              <span class="card-stat-label">Clicks</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">4.3%</span>
+              <span class="card-stat-label">CTR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What's on G -->
+      <div class="work-card fade-up">
+        <div class="card-header">
+          <span class="card-industry">Lifestyle / Magazine</span>
+          <a href="https://www.gauteng.net/whats-on-g/" target="_blank" class="card-link">Visit site &rarr;</a>
+        </div>
+        <div class="card-body">
+          <p class="card-name">What's on G</p>
+          <p class="card-role">Editorial oversight, editor, content strategy</p>
+          <div class="card-stats">
+            <div class="card-stat">
+              <span class="card-stat-num">2.34M</span>
+              <span class="card-stat-label">Impressions (3 mo)</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">33.2K</span>
+              <span class="card-stat-label">Clicks</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">8.9</span>
+              <span class="card-stat-label">Avg. position</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boulder SEO Marketing -->
+      <div class="work-card fade-up">
+        <div class="card-header">
+          <span class="card-industry">SEO Agency</span>
+          <a href="https://boulderseomarketing.com/industries-served/" target="_blank" class="card-link">Visit site &rarr;</a>
+        </div>
+        <div class="card-body">
+          <p class="card-name">Boulder SEO Marketing</p>
+          <p class="card-role">AI content creator & editor — industry service pages across finance, construction, retail, medical, tech & law</p>
+          <div class="card-stats">
+            <div class="card-stat">
+              <span class="card-stat-num">2.64M</span>
+              <span class="card-stat-label">Impressions (3 mo)</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">2.2K</span>
+              <span class="card-stat-label">Clicks</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">B2B</span>
+              <span class="card-stat-label">Market</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ashlar Homes -->
+      <div class="work-card fade-up">
+        <div class="card-header">
+          <span class="card-industry">Home Builders</span>
+          <a href="https://ashlarhomeskc.com/ask-ashlar/#blog" target="_blank" class="card-link">Visit site &rarr;</a>
+        </div>
+        <div class="card-body">
+          <p class="card-name">Ashlar Homes KC</p>
+          <p class="card-role">Service pages, blog content, press releases — BSM client</p>
+          <div class="card-stats">
+            <div class="card-stat">
+              <span class="card-stat-num">80.3K</span>
+              <span class="card-stat-label">Impressions (3 mo)</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">3.92K</span>
+              <span class="card-stat-label">Clicks</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">4.9%</span>
+              <span class="card-stat-label">CTR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DivX -->
+      <div class="work-card fade-up">
+        <div class="card-header">
+          <span class="card-industry">Tech</span>
+          <a href="#" class="card-link">BSM Client</a>
+        </div>
+        <div class="card-body">
+          <p class="card-name">DivX</p>
+          <p class="card-role">Blog content writing and editing — BSM client</p>
+          <div class="card-stats">
+            <div class="card-stat">
+              <span class="card-stat-num">4.09M</span>
+              <span class="card-stat-label">Impressions (3 mo)</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">184K</span>
+              <span class="card-stat-label">Clicks</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">4.5%</span>
+              <span class="card-stat-label">CTR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Class Composer -->
+      <div class="work-card fade-up">
+        <div class="card-header">
+          <span class="card-industry">EdTech / Software</span>
+          <a href="#" class="card-link">BSM Client</a>
+        </div>
+        <div class="card-body">
+          <p class="card-name">Class Composer</p>
+          <p class="card-role">Case studies, press releases, blog content — BSM client</p>
+          <div class="card-stats">
+            <div class="card-stat">
+              <span class="card-stat-num">67K</span>
+              <span class="card-stat-label">Impressions (3 mo)</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">11.5K</span>
+              <span class="card-stat-label">Clicks</span>
+            </div>
+            <div class="card-stat">
+              <span class="card-stat-num">17.2%</span>
+              <span class="card-stat-label">CTR ✦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-num">04 — Contact</span>
+      <h2 class="section-title">Get in touch</h2>
+    </div>
+    <div class="contact-grid fade-up">
+      <div>
+        <p class="contact-intro">Open to new opportunities in SEO content strategy, editorial management, and AI-driven content. Based in Johannesburg — available for remote and hybrid roles.</p>
+      </div>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">&#9993;</div>
+          <div>
+            <p class="contact-item-label">Email</p>
+            <a href="mailto:jiyanemakhosazane@gmail.com" class="contact-item-value">jiyanemakhosazane@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#9990;</div>
+          <div>
+            <p class="contact-item-label">Phone</p>
+            <a href="tel:0716850495" class="contact-item-value">071 685 0495</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">&#128279;</div>
+          <div>
+            <p class="contact-item-label">LinkedIn</p>
+            <a href="https://www.linkedin.com/in/makhosazane-ihoboth/" target="_blank" class="contact-item-value">linkedin.com/in/makhosazane-ihoboth</a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&copy; 2026 Makhosazane Jiyane</span>
+  <span>SEO Content Strategist · Johannesburg, SA</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
